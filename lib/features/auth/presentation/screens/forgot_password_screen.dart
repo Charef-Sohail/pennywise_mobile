@@ -37,28 +37,26 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
 
     // Listen for authentication success or errors
     ref.listen<AsyncValue<void>>(authControllerProvider, (previous, next) {
-      next.when(
-        data: (_) {
-          if (previous?.isLoading == true) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text('Password reset email sent!'),
-                backgroundColor: Color(0xFF4CAF50),
-              ),
-            );
-            context.pop();
-          }
-        },
-        error: (error, stackTrace) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(error.toString()),
-              backgroundColor: theme.colorScheme.error,
-            ),
-          );
-        },
-        loading: () {},
-      );
+      if (next.isLoading) return;
+
+      if (next.hasError) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(next.error.toString()),
+            backgroundColor: theme.colorScheme.error,
+          ),
+        );
+      } else if (previous?.isLoading == true && !next.hasError) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Password reset email sent!'),
+            backgroundColor: Color(0xFF4CAF50),
+          ),
+        );
+        if (context.mounted) {
+          context.pop();
+        }
+      }
     });
 
     return Scaffold(
