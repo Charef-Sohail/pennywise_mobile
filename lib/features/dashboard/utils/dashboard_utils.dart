@@ -1,8 +1,12 @@
 import 'package:intl/intl.dart';
 
+class AppConfig {
+  static String currencySymbol = '\$';
+}
+
 /// Formats a double as a currency string, e.g. $1,234.56
-String formatCurrency(double amount, {String symbol = '\$'}) {
-  final formatter = NumberFormat.currency(symbol: symbol, decimalDigits: 2);
+String formatCurrency(double amount, {String? symbol}) {
+  final formatter = NumberFormat.currency(symbol: symbol ?? AppConfig.currencySymbol, decimalDigits: 2);
   return formatter.format(amount);
 }
 

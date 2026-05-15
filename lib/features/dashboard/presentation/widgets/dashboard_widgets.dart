@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../data/models/transaction_model.dart';
+import '../../../../features/transactions/data/models/transaction_model.dart';
 import '../../utils/dashboard_utils.dart';
 
 /// Animated hero balance card with gradient background
@@ -227,16 +227,27 @@ class _StatChip extends StatelessWidget {
 
 /// Quick action button grid (Add Income / Add Expense / Transfer / Goals)
 class QuickActionsGrid extends StatelessWidget {
-  const QuickActionsGrid({super.key});
+  final VoidCallback? onAddIncome;
+  final VoidCallback? onAddExpense;
+  final VoidCallback? onTransfer;
+  final VoidCallback? onGoals;
+
+  const QuickActionsGrid({
+    super.key,
+    this.onAddIncome,
+    this.onAddExpense,
+    this.onTransfer,
+    this.onGoals,
+  });
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final actions = [
-      _Action(Icons.add_circle_rounded, 'Add Income',  const Color(0xFF06D6A0)),
-      _Action(Icons.remove_circle_rounded, 'Add Expense', const Color(0xFFFF6B6B)),
-      _Action(Icons.swap_horiz_rounded, 'Transfer',   const Color(0xFF3A86FF)),
-      _Action(Icons.flag_rounded, 'Goals',      const Color(0xFFFFBE0B)),
+      _Action(Icons.add_circle_rounded, 'Add Income',  const Color(0xFF06D6A0), onAddIncome),
+      _Action(Icons.remove_circle_rounded, 'Add Expense', const Color(0xFFFF6B6B), onAddExpense),
+      _Action(Icons.swap_horiz_rounded, 'Transfer',   const Color(0xFF3A86FF), onTransfer),
+      _Action(Icons.flag_rounded, 'Goals',      const Color(0xFFFFBE0B), onGoals),
     ];
 
     return Row(
@@ -257,7 +268,8 @@ class _Action {
   final IconData icon;
   final String label;
   final Color color;
-  const _Action(this.icon, this.label, this.color);
+  final VoidCallback? onTap;
+  const _Action(this.icon, this.label, this.color, this.onTap);
 }
 
 class _QuickActionButton extends StatefulWidget {
@@ -293,8 +305,11 @@ class _QuickActionButtonState extends State<_QuickActionButton>
   Widget build(BuildContext context) {
     return GestureDetector(
       onTapDown: (_) => _ctrl.forward(),
-      onTapUp:   (_) => _ctrl.reverse(),
-      onTapCancel: ()  => _ctrl.reverse(),
+      onTapUp: (_) {
+        _ctrl.reverse();
+        widget.action.onTap?.call();
+      },
+      onTapCancel: () => _ctrl.reverse(),
       child: ScaleTransition(
         scale: _scale,
         child: Container(

@@ -7,6 +7,25 @@
   "client": [
     {
       "client_info": {
+        "mobilesdk_app_id": "1:608092565933:android:a9143d3f222ac9fb087124",
+        "android_client_info": {
+          "package_name": "com.example.pennywise"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBdJB28I8UJdQSKJHoJIT_Dhl6ltAI58rw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
         "mobilesdk_app_id": "1:608092565933:android:77d958a97434b8d4087124",
         "android_client_info": {
           "package_name": "ma.enset.pennywise"
