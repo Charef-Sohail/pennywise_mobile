@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "608092565933",
+    "project_id": "pennywise-enset",
+    "storage_bucket": "pennywise-enset.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:608092565933:android:77d958a97434b8d4087124",
+        "android_client_info": {
+          "package_name": "ma.enset.pennywise"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBdJB28I8UJdQSKJHoJIT_Dhl6ltAI58rw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
