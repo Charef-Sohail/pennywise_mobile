@@ -1,0 +1,94 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{geometry}
+\usepackage{float}
+\usepackage{xcolor}
+\geometry{a4paper, margin=2.5cm}
+
+\title{\textbf{Rapport de Projet : PennyWise} \\ \large Application Mobile de Gestion des Finances Personnelles}
+\author{Documentation du Projet}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+\newpage
+
+\section{Introduction}
+Ce document présente le rapport technique et fonctionnel de \textbf{PennyWise}, une application mobile moderne, sécurisée et élégante, conçue pour aider les utilisateurs à gérer leurs finances personnelles. L'application permet de suivre les revenus, les dépenses, les économies et les budgets de manière intuitive et visuelle.
+
+\section{Technologies Utilisées}
+Le développement de l'application s'appuie sur une pile technologique moderne et robuste :
+\begin{itemize}
+    \item \textbf{Framework Front-end :} Flutter (Dart) garantissant des performances natives et un affichage multiplateforme (Android, iOS).
+    \item \textbf{Backend \& Cloud :} Firebase (Authentication, Cloud Firestore, Firebase Storage) assurant la sécurité, la base de données en temps réel et le stockage des fichiers.
+    \item \textbf{Gestion d'état :} Riverpod pour une gestion d'état réactive, sûre et testable.
+    \item \textbf{Navigation :} GoRouter pour une gestion de routage déclarative et avancée.
+    \item \textbf{Stockage local :} Hive / SharedPreferences pour la mise en cache et le support hors ligne.
+    \item \textbf{Interface Utilisateur :} Material Design 3, intégrant le mode clair (Light), sombre (Dark) et le mode AMOLED.
+\end{itemize}
+
+\section{Architecture du Projet}
+PennyWise adopte la \textbf{Clean Architecture} organisée par fonctionnalités (\textit{Feature-based folder structure}), favorisant la scalabilité, la maintenabilité et la séparation des responsabilités. Le projet comporte :
+\begin{itemize}
+    \item Une couche de présentation (\textit{Presentation}) incluant les widgets, écrans et gestionnaires d'état.
+    \item Une couche domaine (\textit{Domain}) décrivant les entités fondamentales et les interfaces des dépôts (Repositories).
+    \item Une couche de données (\textit{Data}) gérant les accès API (Firebase) et les bases locales.
+\end{itemize}
+
+\section{Fonctionnalités Principales}
+
+\subsection{Authentification et Sécurité}
+Le système d'authentification inclut l'accès via Email/Mot de passe et Google Sign-In. (Note : L'option d'accès en mode "Invité" a été expressément retirée pour consolider la sécurité des profils). Les données locales sensibles bénéficient d'un chiffrement robuste et les règles de base de données (Firebase Security Rules) garantissent la confidentialité des données par utilisateur.
+
+\subsection{Tableau de Bord (Dashboard)}
+Le tableau de bord offre une vue d'ensemble instantanée des finances : balance totale, revenus mensuels, dépenses mensuelles et résumé des épargnes. L'utilisateur peut y voir des graphiques statistiques et la liste des transactions récentes.
+
+% Espace pour une capture d'écran du Tableau de bord
+\begin{figure}[H]
+    \centering
+    % \includegraphics[width=0.45\textwidth]{screenshots/dashboard.png}
+    \fbox{\rule{0pt}{3in} \rule{0.45\textwidth}{0pt}} % Placeholder
+    \caption{Interface du Tableau de bord (Dashboard)}
+    \label{fig:dashboard}
+\end{figure}
+
+\subsection{Gestion des Transactions}
+Les utilisateurs peuvent ajouter des revenus et des dépenses, modifier ou supprimer des transactions d'un simple balayage (swipe). Les transactions sont classées par catégories (avec icônes et couleurs personnalisées) et intègrent un champ de note, ainsi qu'un sélecteur de date/heure.
+
+% Espace pour une capture d'écran d'ajout de transaction
+\begin{figure}[H]
+    \centering
+    % \includegraphics[width=0.45\textwidth]{screenshots/add_transaction.png}
+    \fbox{\rule{0pt}{3in} \rule{0.45\textwidth}{0pt}} % Placeholder
+    \caption{Écran d'ajout de transaction}
+    \label{fig:transaction}
+\end{figure}
+
+\subsection{Budgets et Objectifs d'Épargne}
+L'application permet de définir des budgets mensuels avec des limites de dépenses par catégorie. Des indicateurs de progression et des alertes de dépassement aident à la maîtrise financière. Des objectifs d'épargne (Savings Goals) peuvent être créés pour planifier à moyen ou long terme avec des dates limites cibles.
+
+\subsection{Analyses et Rapports (Analytics)}
+Un écran dédié aux analyses fournit des graphiques (circulaires, barres) pour comprendre les tendances de dépenses hebdomadaires, mensuelles ou annuelles, et pour comparer les revenus aux dépenses de manière visuelle et interactive.
+
+% Espace pour une capture d'écran des analyses
+\begin{figure}[H]
+    \centering
+    % \includegraphics[width=0.45\textwidth]{screenshots/analytics.png}
+    \fbox{\rule{0pt}{3in} \rule{0.45\textwidth}{0pt}} % Placeholder
+    \caption{Écran d'analyse et statistiques}
+    \label{fig:analytics}
+\end{figure}
+
+\subsection{Paramètres et Personnalisation}
+L'utilisateur peut adapter l'application selon ses préférences : personnalisation de la devise, choix de langue, thèmes visuels (Clair, Sombre, AMOLED), couleurs d'accentuation, et accès aux fonctions d'export (CSV, JSON) et sauvegarde des données.
+
+\section{Conclusion}
+PennyWise se positionne comme une solution FinTech premium, alliant une expérience utilisateur fluide et aboutie à une base de code solide et modulaire. Les améliorations récentes incluent de perfectionner la sécurité via la suppression du mode invité et l'ajout d'une iconographie finalisée marquant sa préparation pour le déploiement.
+
+\end{document}
