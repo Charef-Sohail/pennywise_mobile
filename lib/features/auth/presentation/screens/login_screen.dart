@@ -89,7 +89,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Icon(
-                    Icons.account_balance_wallet,
+                    Icons.account_balance_wallet_rounded,
                     size: 80,
                     color: theme.colorScheme.primary,
                   ),
@@ -176,21 +176,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     isLoading: authState.isLoading,
                   ),
 
-                  const SizedBox(height: 16),
-                  TextButton(
-                    onPressed: authState.isLoading
-                        ? null
-                        : () => ref
-                            .read(authControllerProvider.notifier)
-                            .signInAsGuest(),
-                    child: Text(
-                      'Continue as Guest',
-                      style: TextStyle(
-                        color: theme.colorScheme.primary,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
+
                   const SizedBox(height: 24),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
